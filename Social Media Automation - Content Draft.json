@@ -1,0 +1,114 @@
+{
+  "name": "Social Media Automation - Content Draft",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3afb3468-18a7-4bbb-8caa-08f019171198",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a11c4d01-7b2a-4e6c-8f10-1b2c3d4e5f61",
+              "name": "platform",
+              "value": "LinkedIn",
+              "type": "string"
+            },
+            {
+              "id": "a11c4d02-7b2a-4e6c-8f10-1b2c3d4e5f62",
+              "name": "postTopic",
+              "value": "Share a project or learning update",
+              "type": "string"
+            },
+            {
+              "id": "a11c4d03-7b2a-4e6c-8f10-1b2c3d4e5f63",
+              "name": "caption",
+              "value": "Today I worked on a new automation project and learned how workflows can reduce repetitive tasks. Building step by step and improving with practice!",
+              "type": "string"
+            },
+            {
+              "id": "a11c4d04-7b2a-4e6c-8f10-1b2c3d4e5f64",
+              "name": "hashtags",
+              "value": "#SocialMediaAutomation #n8n #AI #NoCode #LearningInPublic",
+              "type": "string"
+            },
+            {
+              "id": "a11c4d05-7b2a-4e6c-8f10-1b2c3d4e5f65",
+              "name": "status",
+              "value": "Draft - review before publishing",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b44b0f0a-90d6-491b-ba66-abbb716f6d77",
+      "name": "Edit Post Details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const post = $input.first().json;\n\nconst finalPost = `${post.caption}\\n\\n${post.hashtags}`;\n\nreturn [\n  {\n    json: {\n      platform: post.platform,\n      topic: post.postTopic,\n      finalPost: finalPost,\n      status: post.status,\n      note: \"Review the draft, then copy it to your social platform. No account/API credentials are required for this practice workflow.\"\n    }\n  }\n];"
+      },
+      "id": "e425a04a-2ddb-4280-9a36-ef81b7f3fac0",
+      "name": "Prepare Final Post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Post Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Post Details": {
+      "main": [
+        [
+          {
+            "node": "Prepare Final Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "16c122b6-6680-4112-825d-cee936a8a2a6",
+  "meta": {
+    "instanceId": "90036cc8f7ed14d7779096f019ecc0949ab09ed17b3987c78c8a5a91d3c018d5"
+  },
+  "nodeGroups": [],
+  "id": "4AWjDxWkaQ7n85iv",
+  "tags": []
+}
